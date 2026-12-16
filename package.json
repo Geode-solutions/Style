@@ -43,7 +43,9 @@
   "main": "./index.js",
   "types": "./index.d.ts",
   "imports": {
-    "#color.js": "./color.js"
+    "#color.js": "./color.js",
+    "#index.js": "./index.js",
+    "#scripts/*": "./scripts/*"
   },
   "exports": {
     ".": {
@@ -61,10 +63,11 @@
   },
   "scripts": {
     "build": "node --experimental-strip-types scripts/build.ts",
-    "test": "node --experimental-strip-types --test \"tests/**/*.test.ts\""
+    "test": "vitest run"
   },
   "dependencies": {},
   "devDependencies": {
-    "@types/node": "22.20.3"
+    "@types/node": "22.20.3",
+    "vitest": "5.1.0"
   }
 }
