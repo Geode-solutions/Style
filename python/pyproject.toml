@@ -30,4 +30,4 @@ testpaths = ["tests"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-geode_style = ["py.typed", "style.json"]
+geode_style = ["py.typed"]

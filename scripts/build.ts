@@ -6,8 +6,8 @@ import path from "node:path";
 
 // Local imports
 import { PACKAGE_FOLDER, python } from "./python.ts";
-import { ROOT, STYLE_FILE } from "./tokens.ts";
 import { javascript, typescript } from "./javascript.ts";
+import { ROOT } from "./tokens.ts";
 import { css } from "./css.ts";
 import { loadStyle } from "./model.ts";
 
@@ -18,9 +18,8 @@ function generatedFiles(): Record<string, string> {
     "style.css": css(style),
     "index.js": javascript(style),
     "index.d.ts": typescript(style),
+    // Code only, no package data: frozen apps (PyInstaller) bundle the modules they import, not data files
     [`${PACKAGE_FOLDER}/_style.py`]: python(style),
-    // The Python package is built from its own folder: it ships its copy of the source
-    [`${PACKAGE_FOLDER}/style.json`]: fs.readFileSync(STYLE_FILE, "utf8"),
   };
 }
 

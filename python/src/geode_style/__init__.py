@@ -7,10 +7,7 @@ Colors are "#RRGGBB" strings, except the viewer ones, given as VTK colors (0-1).
 # Standard library imports
 from __future__ import annotations
 
-import json
 import re
-from importlib.resources import files
-from typing import Any
 
 # Local application imports
 from ._style import (
@@ -62,11 +59,6 @@ VIEWER_HIGHLIGHT_COLORS: dict[str, VtkRgb] = {
     name: vtk_rgb(color) for name, color in _VIEWER_HIGHLIGHT_HEX.items()
 }
 
-# The whole source, style.json, with its descriptions and unresolved references
-STYLE: dict[str, Any] = json.loads(
-    files(__package__).joinpath("style.json").read_text(encoding="utf-8")
-)
-
 __all__ = [
     "DARK_THEME_NAME",
     "FONT",
@@ -75,7 +67,6 @@ __all__ = [
     "PALETTE",
     "RADIUS",
     "RGB_MAX",
-    "STYLE",
     "THEMES",
     "TINT",
     "VIEWER_HIGHLIGHT_COLORS",
