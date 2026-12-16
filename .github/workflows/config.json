@@ -1,0 +1,5 @@
+{
+  "node": true,
+  "python": true,
+  "python_directory": "./python"
+}

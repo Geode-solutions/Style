@@ -1,0 +1,13 @@
+node_modules
+package-lock.json
+*.tgz
+*.log
+.DS_Store
+
+# Python
+__pycache__
+*.egg-info
+.pytest_cache
+python/build
+python/dist
+.venv

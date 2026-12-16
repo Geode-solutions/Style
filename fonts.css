@@ -1,0 +1,18 @@
+/* Geode-solutions fonts: Urbanist (replaces the brand book Youth) for headings, Onest for text.
+   Latin subsets, variable weights 400 to 700, SIL Open Font License (fonts/OFL.txt).
+   The font stacks are in style.css: var(--geode-font-heading) and var(--geode-font-body). */
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url("./fonts/urbanist-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url("./fonts/onest-latin.woff2") format("woff2");
+}

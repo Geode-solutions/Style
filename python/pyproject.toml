@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geode-style"
+version = "0.0.0"
+dependencies = []
+authors = [{ name = "Geode-solutions", email = "team-web@geode-solutions.com" }]
+description = "Geode-solutions visual identity: colors, themes, radii and fonts, for Python"
+readme = "README.md"
+requires-python = ">=3.12, <3.15"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/Geode-solutions/Style"
+"Bug Tracker" = "https://github.com/Geode-solutions/Style/issues"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+geode_style = ["py.typed", "style.json"]
