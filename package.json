@@ -43,9 +43,7 @@
   "main": "./index.js",
   "types": "./index.d.ts",
   "imports": {
-    "#color.js": "./color.js",
-    "#index.js": "./index.js",
-    "#scripts/*": "./scripts/*"
+    "#color.js": "./color.js"
   },
   "exports": {
     ".": {

@@ -6,10 +6,10 @@ import path from "node:path";
 import { describe, expect, test, vi } from "vitest";
 
 // Local imports
-import { PALETTE, THEMES, hexToRgb } from "#index.js";
-import { ROOT } from "#scripts/tokens.ts";
-import { loadStyle } from "#scripts/model.ts";
-import { outdatedFiles } from "#scripts/build.ts";
+import { PALETTE, THEMES, hexToRgb } from "@geode/style";
+import { ROOT } from "@scripts/tokens.ts";
+import { loadStyle } from "@scripts/model.ts";
+import { outdatedFiles } from "@scripts/build.ts";
 
 const HEX_COLOR = /^#[\dA-F]{6}$/u;
 const ACTIVITY_ROLES = [
