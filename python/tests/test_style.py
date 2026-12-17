@@ -1,5 +1,4 @@
 # Standard library imports
-import json
 from pathlib import Path
 
 # Third party imports
@@ -7,8 +6,6 @@ import pytest
 
 # Local application imports
 import geode_style
-
-ROOT_STYLE = Path(__file__).resolve().parents[2] / "style.json"
 
 
 def test_rgb() -> None:
@@ -45,8 +42,12 @@ def test_themes() -> None:
     assert geode_style.THEMES["dark"]["dark"] is True
 
 
-def test_style_is_the_source() -> None:
-    # Only in a checkout of the repository: an installed package has no root style.json
-    if not ROOT_STYLE.exists():
-        pytest.skip("No style.json at the repository root")
-    assert json.loads(ROOT_STYLE.read_text(encoding="utf-8")) == geode_style.STYLE
+def test_code_only() -> None:
+    # Frozen apps (PyInstaller) bundle the imported modules, not package data: read no file
+    package = Path(geode_style.__file__).parent
+    data = [
+        item.name
+        for item in package.iterdir()
+        if item.is_file() and item.suffix != ".py" and item.name != "py.typed"
+    ]
+    assert data == []

@@ -13,7 +13,11 @@
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "@geode/style": ["./index.js"],
+      "@scripts/*": ["./scripts/*"]
+    }
   },
-  "include": ["*.js", "*.d.ts", "scripts", "tests"]
+  "include": ["*.js", "*.d.ts", "*.config.ts", "scripts", "tests"]
 }
