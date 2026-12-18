@@ -70,11 +70,11 @@ geode_style.vtk_rgb("#F48830")
 
 The icons of the brand are [Phosphor](https://phosphoricons.com): the regular weight, and the fill weight for an active or selected state (a favorite, the current step). Phosphor is not bundled here: install the Phosphor package that fits the app, at the same major version (2):
 
-| Package                | Use                                                                 |
-| ---------------------- | ------------------------------------------------------------------- |
-| `@phosphor-icons/web`  | icon fonts and CSS classes (`ph ph-trash`, `ph-fill ph-star`)       |
-| `@phosphor-icons/core` | SVG files (`@phosphor-icons/core/regular/<name>.svg`)               |
-| `@phosphor-icons/vue`  | Vue components                                                      |
+| Package                | Use                                                           |
+| ---------------------- | ------------------------------------------------------------- |
+| `@phosphor-icons/web`  | icon fonts and CSS classes (`ph ph-trash`, `ph-fill ph-star`) |
+| `@phosphor-icons/core` | SVG files (`@phosphor-icons/core/regular/<name>.svg`)         |
+| `@phosphor-icons/vue`  | Vue components                                                |
 
 OpenGeodeWeb-Front draws the Vuetify icons with `@phosphor-icons/web`, and the documentation site draws the VitePress icons with `@phosphor-icons/core`.
 
