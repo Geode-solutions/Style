@@ -11,7 +11,7 @@
 
 ---
 
-The colors, themes, radii, fonts and logos of the Geode-solutions brand book (2025), in one place for every app and site: Vease, OpenGeodeWeb, the documentation…
+The colors, themes, radii, fonts, logos and icon set of the Geode-solutions brand book (2025), in one place for every app and site: Vease, OpenGeodeWeb, the documentation…
 
 `style.json` is the single source. Everything else is generated from it:
 
@@ -65,6 +65,18 @@ geode_style.PALETTE["orange"]  # "#F48830"
 geode_style.VIEWER_HIGHLIGHT_COLORS["color"]  # (0.956…, 0.533…, 0.188…)
 geode_style.vtk_rgb("#F48830")
 ```
+
+## Icons
+
+The icons of the brand are [Phosphor](https://phosphoricons.com): the regular weight, and the fill weight for an active or selected state (a favorite, the current step). Phosphor is not bundled here: install the Phosphor package that fits the app, at the same major version (2):
+
+| Package                | Use                                                                 |
+| ---------------------- | ------------------------------------------------------------------- |
+| `@phosphor-icons/web`  | icon fonts and CSS classes (`ph ph-trash`, `ph-fill ph-star`)       |
+| `@phosphor-icons/core` | SVG files (`@phosphor-icons/core/regular/<name>.svg`)               |
+| `@phosphor-icons/vue`  | Vue components                                                      |
+
+OpenGeodeWeb-Front draws the Vuetify icons with `@phosphor-icons/web`, and the documentation site draws the VitePress icons with `@phosphor-icons/core`.
 
 ## Changing a value
 
