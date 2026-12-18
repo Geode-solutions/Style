@@ -1,11 +1,12 @@
 {
   "name": "@geode/style",
   "version": "0.0.0",
-  "description": "Geode-solutions visual identity: colors, themes, radii, fonts and logos, for CSS, JS/TS and Python",
+  "description": "Geode-solutions visual identity: colors, themes, radii, fonts, logos and icons, for CSS, JS/TS and Python",
   "keywords": [
     "Brand",
     "CSS",
     "Design tokens",
+    "Icons",
     "Style",
     "Theme"
   ],
@@ -31,6 +32,8 @@
     "index.d.ts",
     "color.js",
     "color.d.ts",
+    "icons.js",
+    "icons.d.ts",
     "fonts",
     "logos",
     "LICENSE",
@@ -50,6 +53,10 @@
       "types": "./index.d.ts",
       "default": "./index.js"
     },
+    "./icons": {
+      "types": "./icons.d.ts",
+      "default": "./icons.js"
+    },
     "./style.json": "./style.json",
     "./style.css": "./style.css",
     "./fonts.css": "./fonts.css",
@@ -63,7 +70,10 @@
     "build": "node --experimental-strip-types scripts/build.ts",
     "test": "vitest run"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@phosphor-icons/core": "2.1.1",
+    "@phosphor-icons/web": "2.1.2"
+  },
   "devDependencies": {
     "@types/node": "22.20.3",
     "vitest": "5.1.0"

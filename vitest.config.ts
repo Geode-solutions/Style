@@ -13,6 +13,10 @@ export default defineConfig({
         find: /^@geode\/style$/u,
         replacement: fileURLToPath(new URL("index.js", import.meta.url)),
       },
+      {
+        find: /^@geode\/style\/icons$/u,
+        replacement: fileURLToPath(new URL("icons.js", import.meta.url)),
+      },
       { find: "@scripts", replacement: fileURLToPath(new URL("scripts", import.meta.url)) },
     ],
   },

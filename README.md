@@ -11,7 +11,7 @@
 
 ---
 
-The colors, themes, radii, fonts, logos and icon set of the Geode-solutions brand book (2025), in one place for every app and site: Vease, OpenGeodeWeb, the documentation…
+The colors, themes, radii, fonts, logos and icons of the Geode-solutions brand book (2025), in one place for every app and site: Vease, OpenGeodeWeb, the documentation…
 
 `style.json` is the single source. Everything else is generated from it:
 
@@ -22,6 +22,7 @@ The colors, themes, radii, fonts, logos and icon set of the Geode-solutions bran
 | `geode_style` (Python)    | the same values for Python, viewer colors as VTK colors (0-1) |
 | `fonts.css`, `fonts/`     | Urbanist (headings) and Onest (text), self-hosted             |
 | `logos/`                  | wordmark and mark, light and dark, favicon                    |
+| `icons.js` / `icons.d.ts` | the Phosphor icons, pinned (hand-written, Node only)          |
 
 ## CSS
 
@@ -68,15 +69,25 @@ geode_style.vtk_rgb("#F48830")
 
 ## Icons
 
-The icons of the brand are [Phosphor](https://phosphoricons.com): the regular weight, and the fill weight for an active or selected state (a favorite, the current step). Phosphor is not bundled here: install the Phosphor package that fits the app, at the same major version (2):
+The icons of the brand are [Phosphor](https://phosphoricons.com): the regular weight, and the fill weight for an active or selected state (a favorite, the current step).
 
-| Package                | Use                                                           |
-| ---------------------- | ------------------------------------------------------------- |
-| `@phosphor-icons/web`  | icon fonts and CSS classes (`ph ph-trash`, `ph-fill ph-star`) |
-| `@phosphor-icons/core` | SVG files (`@phosphor-icons/core/regular/<name>.svg`)         |
-| `@phosphor-icons/vue`  | Vue components                                                |
+`@geode/style` depends on `@phosphor-icons/web` (icon fonts) and `@phosphor-icons/core` (SVG files), pinned to an exact version: every app gets the same icons, and an icon changes only with a `@geode/style` release. Apps do not install Phosphor themselves: they take it from `@geode/style/icons` (Node only, for build configs, tests and scripts).
 
-OpenGeodeWeb-Front draws the Vuetify icons with `@phosphor-icons/web`, and the documentation site draws the VitePress icons with `@phosphor-icons/core`.
+```js
+import { iconFontCss, iconFontFolder, iconSvg } from "@geode/style/icons";
+
+// Nuxt: the icon fonts, classes "ph ph-trash" and "ph-fill ph-star"
+export default defineNuxtConfig({
+  css: [iconFontCss("regular"), iconFontCss("fill")],
+  vite: { server: { fs: { allow: [iconFontFolder()] } } },
+});
+
+// The SVG markup of an icon, for a config or a page generator
+iconSvg("magnifying-glass"); // regular
+iconSvg("star", "fill");
+```
+
+`ICON_WEIGHTS`, `iconFontCss(weight)`, `iconFontFolder()`, `iconSvgPath(name, weight)`, `iconSvg(name, weight)`; the weight defaults to `regular`.
 
 ## Changing a value
 
