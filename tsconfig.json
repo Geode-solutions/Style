@@ -16,8 +16,11 @@
     "types": ["node"],
     "paths": {
       "@geode/style": ["./index.js"],
+      "@geode/style/icons": ["./icons.js"],
       "@scripts/*": ["./scripts/*"]
     }
   },
-  "include": ["*.js", "*.d.ts", "*.config.ts", "scripts", "tests"]
+  "include": ["*.js", "*.d.ts", "*.config.ts", "scripts", "tests"],
+  // Checked as icons.js, from its JSDoc: with its declaration in the program, icons.js would be left out
+  "exclude": ["icons.d.ts"]
 }
